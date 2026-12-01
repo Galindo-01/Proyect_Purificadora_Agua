@@ -14,7 +14,7 @@
         <nav class="navbar navbar-expand-lg navbar-light py-3" aria-label="Navegación principal">
             <div class="container">
                 <a class="navbar-brand fw-bold text-primary" href="{{ url('/') }}">
-                    Purificadora de Agua
+                    AGUA DAGAL
                 </a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarLanding"
@@ -88,7 +88,7 @@
 
                     <div class="col-lg-6">
                         <div class="card border-0 shadow-sm overflow-hidden">
-                            <img src="{{ asset('images/hero-agua-purificada.jpg') }}"
+                            <img src="{{ asset('images/dagal-purificada.jpg') }}"
                                 alt="Agua purificada lista para consumo y distribución" class="img-fluid w-100">
                         </div>
                     </div>
@@ -391,7 +391,313 @@
                 </div>
             </div>
         </section>
+
+        {{-- LA GALERIA --}}
+        <section id="galeria" class="py-5 bg-white border-top">
+            <div class="container py-2">
+                <div class="row justify-content-center text-center mb-4">
+                    <div class="col-lg-8">
+                        <h2 class="h2 fw-bold text-dark mb-2">Nuestra planta, producción y distribución</h2>
+                        <p class="text-secondary mb-0">
+                            Conoce nuestras instalaciones, el proceso de purificación y envasado, y nuestras unidades de
+                            reparto.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 border shadow-sm overflow-hidden">
+                            <img src="{{ asset('images/galeria-planta.jpg') }}"
+                                alt="Planta purificadora y equipos de filtración" class="card-img-top img-fluid">
+                            <div class="card-body p-4">
+                                <span class="badge text-bg-primary mb-2">Planta</span>
+                                <h3 class="h6 fw-bold text-dark mb-1">Área de purificación</h3>
+                                <p class="text-muted small mb-0">
+                                    Sistemas de filtración, ósmosis inversa y tanques de almacenamiento higienizados.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border shadow-sm overflow-hidden">
+                            <img src="{{ asset('images/galeria-produccion.jpg') }}"
+                                alt="Línea de lavado, llenado y sellado de garrafones" class="card-img-top img-fluid">
+                            <div class="card-body p-4">
+                                <span class="badge text-bg-info text-dark mb-2">Producción</span>
+                                <h3 class="h6 fw-bold text-dark mb-1">Envasado y sellado</h3>
+                                <p class="text-muted small mb-0">
+                                    Lavado profundo, llenado controlado y sellado hermético para garantizar pureza.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border shadow-sm overflow-hidden">
+                            <img src="{{ asset('images/galeria-distribucion.jpg') }}"
+                                alt="Vehículos y equipo de distribución de agua purificada"
+                                class="card-img-top img-fluid">
+                            <div class="card-body p-4">
+                                <span class="badge text-bg-primary mb-2">Distribución</span>
+                                <h3 class="h6 fw-bold text-dark mb-1">Rutas de entrega</h3>
+                                <p class="text-muted small mb-0">
+                                    Unidades listas para abastecer hogares, comercios y oficinas con puntualidad.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- Para no olvidar esta sección es de contacto y formulario de solicitud de información  --}}
+        <section id="cotizacion" class="py-5 bg-light border-top">
+            <div class="container py-2">
+                <div class="row g-4 align-items-start">
+                    <div class="col-lg-5">
+                        <span class="badge text-bg-primary mb-2 px-3 py-2">Atención al Cliente</span>
+                        <h2 class="h2 fw-bold text-dark mb-3">Información de contacto</h2>
+                        <p class="text-secondary mb-4">
+                            ¿Necesitas abastecimiento para tu hogar, comercio u oficina? Escríbenos o completa el
+                            formulario para enviarte una cotización personalizada.
+                        </p>
+
+                        <div class="card border shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <h3 class="h6 fw-bold text-dark mb-1">Dirección de planta</h3>
+                                    <p class="text-muted small mb-0">Colonia Centro, Zona Industrial, La Ceiba,
+                                        Atlántida</p>
+                                </div>
+                                <div class="mb-3">
+                                    <h3 class="h6 fw-bold text-dark mb-1">Teléfono y WhatsApp</h3>
+                                    <p class="text-muted small mb-0">+504 2423-9090 / +504 9631-1120</p>
+                                </div>
+                                <div class="mb-3">
+                                    <h3 class="h6 fw-bold text-dark mb-1">Correo electrónico</h3>
+                                    <p class="text-muted small mb-0">ventas@dagal.com</p>
+                                </div>
+                                <div>
+                                    <h3 class="h6 fw-bold text-dark mb-1">Horario de atención</h3>
+                                    <p class="text-muted small mb-0">Lunes a Sábado: 8:00 a. m. – 4:00 p. m.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="card border shadow-sm">
+                            <div class="card-body p-4 p-md-5">
+                                <h3 class="h4 fw-bold text-dark mb-2">Solicitar información o cotización</h3>
+                                <p class="text-muted small mb-4">
+                                    Completa los datos y nuestro equipo comercial responderá tu solicitud.
+                                </p>
+
+                                @if (session('cotizacion_enviada'))
+                                    <div class="alert alert-success" role="alert">
+                                        {{ session('cotizacion_enviada') }}
+                                    </div>
+                                @endif
+
+                                @if ($errors->any())
+                                    <div class="alert alert-danger" role="alert">
+                                        <ul class="mb-0 ps-3">
+                                            @foreach ($errors->all() as $error)
+                                                <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+
+                                <form action="{{ route('landing.cotizacion') }}" method="POST" novalidate>
+                                    @csrf
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="nombre" class="form-label fw-semibold">Nombre o
+                                                empresa</label>
+                                            <input type="text" id="nombre" name="nombre"
+                                                value="{{ old('nombre') }}"
+                                                class="form-control @error('nombre') is-invalid @enderror"
+                                                placeholder="Ej. Juan Pérez / Oficina Central" required>
+                                            @error('nombre')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="tipo_cliente" class="form-label fw-semibold">Tipo de
+                                                cliente</label>
+                                            <select id="tipo_cliente" name="tipo_cliente"
+                                                class="form-select @error('tipo_cliente') is-invalid @enderror"
+                                                required>
+                                                <option value="">Selecciona una opción...</option>
+                                                <option value="Persona"
+                                                    {{ old('tipo_cliente') === 'Persona' ? 'selected' : '' }}>
+                                                    Persona / Hogar
+                                                </option>
+                                                <option value="Empresa"
+                                                    {{ old('tipo_cliente') === 'Empresa' ? 'selected' : '' }}>
+                                                    Empresa / Comercio
+                                                </option>
+                                            </select>
+                                            @error('tipo_cliente')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="telefono" class="form-label fw-semibold">Teléfono</label>
+                                            <input type="tel" id="telefono" name="telefono"
+                                                value="{{ old('telefono') }}"
+                                                class="form-control @error('telefono') is-invalid @enderror"
+                                                placeholder="Ej. 9999-9999" required>
+                                            @error('telefono')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="correo" class="form-label fw-semibold">Correo
+                                                electrónico</label>
+                                            <input type="email" id="correo" name="correo"
+                                                value="{{ old('correo') }}"
+                                                class="form-control @error('correo') is-invalid @enderror"
+                                                placeholder="correo@ejemplo.com" required>
+                                            @error('correo')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label for="interes" class="form-label fw-semibold">Producto o paquete de
+                                                interés</label>
+                                            <select id="interes" name="interes"
+                                                class="form-select @error('interes') is-invalid @enderror" required>
+                                                <option value="">Selecciona una presentación o paquete...
+                                                </option>
+                                                <option value="Garrafón de 5 galones"
+                                                    {{ old('interes') === 'Garrafón de 5 galones' ? 'selected' : '' }}>
+                                                    Garrafón de 5 galones
+                                                </option>
+                                                <option value="Botella de 1 galón"
+                                                    {{ old('interes') === 'Botella de 1 galón' ? 'selected' : '' }}>
+                                                    Botella de 1 galón
+                                                </option>
+                                                <option value="Botella de 1 litro"
+                                                    {{ old('interes') === 'Botella de 1 litro' ? 'selected' : '' }}>
+                                                    Botella de 1 litro
+                                                </option>
+                                                <option value="Botella de 500 ml"
+                                                    {{ old('interes') === 'Botella de 500 ml' ? 'selected' : '' }}>
+                                                    Botella de 500 ml
+                                                </option>
+                                                <option value="Paquete Hogar básico"
+                                                    {{ old('interes') === 'Paquete Hogar básico' ? 'selected' : '' }}>
+                                                    Paquete Hogar básico (2 garrafones)
+                                                </option>
+                                                <option value="Paquete Hogar familiar"
+                                                    {{ old('interes') === 'Paquete Hogar familiar' ? 'selected' : '' }}>
+                                                    Paquete Hogar familiar (4 garrafones)
+                                                </option>
+                                                <option value="Paquete Oficina pequeña"
+                                                    {{ old('interes') === 'Paquete Oficina pequeña' ? 'selected' : '' }}>
+                                                    Paquete Oficina pequeña (10 garrafones)
+                                                </option>
+                                                <option value="Paquete Oficina empresarial"
+                                                    {{ old('interes') === 'Paquete Oficina empresarial' ? 'selected' : '' }}>
+                                                    Paquete Oficina empresarial (20 garrafones)
+                                                </option>
+                                                <option value="Distribución mensual"
+                                                    {{ old('interes') === 'Distribución mensual' ? 'selected' : '' }}>
+                                                    Distribución mensual personalizada
+                                                </option>
+                                            </select>
+                                            @error('interes')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label for="mensaje" class="form-label fw-semibold">Detalle de la
+                                                solicitud</label>
+                                            <textarea id="mensaje" name="mensaje" rows="4" class="form-control @error('mensaje') is-invalid @enderror"
+                                                placeholder="Indica cantidades aproximadas, dirección de entrega o frecuencia deseada..." required>{{ old('mensaje') }}</textarea>
+                                            @error('mensaje')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="col-12 pt-2">
+                                            <button type="submit" class="btn btn-outline-primary btn-lg w-100">
+                                                Enviar solicitud de cotización
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
     </main>
+
+    {{-- esto es el pie de página  --}}
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary">
+                <div class="col-lg-5">
+                    <h2 class="h5 fw-bold text-white mb-2">Purificadora de Agua</h2>
+                    <p class="text-secondary small mb-0">
+                        Producción, purificación, envasado y distribución de agua purificada con estándares de higiene y
+                        entrega puntual para hogares y empresas.
+                    </p>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <h3 class="h6 fw-bold text-white mb-3">Enlaces rápidos</h3>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2"><a href="#presentacion"
+                                class="text-secondary text-decoration-none">Nosotros</a></li>
+                        <li class="mb-2"><a href="#presentaciones"
+                                class="text-secondary text-decoration-none">Presentaciones</a></li>
+                        <li class="mb-2"><a href="#distribucion"
+                                class="text-secondary text-decoration-none">Distribución</a></li>
+                        <li class="mb-2"><a href="#paquetes"
+                                class="text-secondary text-decoration-none">Paquetes</a></li>
+                        <li><a href="#galeria" class="text-secondary text-decoration-none">Galería</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+                    <h3 class="h6 fw-bold text-white mb-3">Redes sociales y contacto</h3>
+                    <p class="text-secondary small mb-3">
+                        Síguenos para conocer promociones, horarios de ruta y novedades de nuestra planta.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#" class="btn btn-outline-light btn-sm"
+                            aria-label="Facebook de la empresa">Facebook</a>
+                        <a href="#" class="btn btn-outline-light btn-sm"
+                            aria-label="Instagram de la empresa">Instagram</a>
+                        <a href="#" class="btn btn-outline-light btn-sm"
+                            aria-label="WhatsApp de ventas">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 small text-secondary">
+                <p class="mb-2 mb-sm-0">© {{ date('Y') }} Purificadora de Agua. Todos los derechos reservados a
+                    DAMAS.</p>
+                <p class="mb-0">Sistema de Gestión y Atención Comercial</p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>
