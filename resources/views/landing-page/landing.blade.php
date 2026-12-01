@@ -488,13 +488,20 @@
                                 </p>
 
                                 @if (session('cotizacion_enviada'))
-                                    <div class="alert alert-success" role="alert">
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
                                         {{ session('cotizacion_enviada') }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                            aria-label="Cerrar">
+                                        </button>
                                     </div>
                                 @endif
 
                                 @if ($errors->any())
-                                    <div class="alert alert-danger" role="alert">
+                                    <div class="alert alert-danger alert-dismissible fade show position-relative"
+                                        role="alert">
+                                        <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                                            data-bs-dismiss="alert" aria-label="Cerrar">
+                                        </button>
                                         <ul class="mb-0 ps-3">
                                             @foreach ($errors->all() as $error)
                                                 <li>{{ $error }}</li>
