@@ -48,11 +48,6 @@
                         <a href="#cotizacion" class="btn btn-primary btn-sm px-3">
                             Solicitar cotización
                         </a>
-                        @if (Route::has('login'))
-                            <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm px-3">
-                                Panel admin
-                            </a>
-                        @endif
                     </div>
                 </div>
             </div>
@@ -60,7 +55,7 @@
     </header>
 
     <main>
-        {{-- aqui deno poner una imagen del logo y llamado a la acción principal --}}
+        {{-- aqui debo poner una imagen del logo y llamado a la acción principal --}}
         <section id="inicio" class="py-5 bg-light border-bottom">
             <div class="container py-3">
                 <div class="row align-items-center g-4">
@@ -88,7 +83,7 @@
 
                     <div class="col-lg-6">
                         <div class="card border-0 shadow-sm overflow-hidden">
-                            <img src="{{ asset('images/dagal-purificada.jpg') }}"
+                            <img src="{{ asset('image/dagal-purificada.png') }}"
                                 alt="Agua purificada lista para consumo y distribución" class="img-fluid w-100">
                         </div>
                     </div>
@@ -397,9 +392,10 @@
             <div class="container py-2">
                 <div class="row justify-content-center text-center mb-4">
                     <div class="col-lg-8">
-                        <h2 class="h2 fw-bold text-dark mb-2">Nuestra planta, producción y distribución</h2>
+                        <h2 class="h2 fw-bold text-dark mb-2">Nuestra Planta, Producción y Distribución</h2>
                         <p class="text-secondary mb-0">
-                            Conoce nuestras instalaciones, el proceso de purificación y envasado, y nuestras unidades de
+                            Conoce un poco mas sobre nuestras instalaciones, el proceso de purificación y envasado, y
+                            nuestras unidades de
                             reparto.
                         </p>
                     </div>
@@ -408,13 +404,12 @@
                 <div class="row g-4">
                     <div class="col-md-4">
                         <div class="card h-100 border shadow-sm overflow-hidden">
-                            <img src="{{ asset('images/galeria-planta.jpg') }}"
-                                alt="Planta purificadora y equipos de filtración" class="card-img-top img-fluid">
+                            <img src="{{ asset('image/galeria_planta.jpeg') }}" class="card-img-top img-fluid">
                             <div class="card-body p-4">
                                 <span class="badge text-bg-primary mb-2">Planta</span>
                                 <h3 class="h6 fw-bold text-dark mb-1">Área de purificación</h3>
                                 <p class="text-muted small mb-0">
-                                    Sistemas de filtración, ósmosis inversa y tanques de almacenamiento higienizados.
+                                    Sistemas de filtración y tanques de almacenamiento higienizados.
                                 </p>
                             </div>
                         </div>
@@ -422,8 +417,7 @@
 
                     <div class="col-md-4">
                         <div class="card h-100 border shadow-sm overflow-hidden">
-                            <img src="{{ asset('images/galeria-produccion.jpg') }}"
-                                alt="Línea de lavado, llenado y sellado de garrafones" class="card-img-top img-fluid">
+                            <img src="{{ asset('image/galeria_produccion.jpeg') }}" class="card-img-top img-fluid">
                             <div class="card-body p-4">
                                 <span class="badge text-bg-info text-dark mb-2">Producción</span>
                                 <h3 class="h6 fw-bold text-dark mb-1">Envasado y sellado</h3>
@@ -436,9 +430,7 @@
 
                     <div class="col-md-4">
                         <div class="card h-100 border shadow-sm overflow-hidden">
-                            <img src="{{ asset('images/galeria-distribucion.jpg') }}"
-                                alt="Vehículos y equipo de distribución de agua purificada"
-                                class="card-img-top img-fluid">
+                            <img src="{{ asset('image/galeria_distribucion.jpeg') }}" class="card-img-top img-fluid">
                             <div class="card-body p-4">
                                 <span class="badge text-bg-primary mb-2">Distribución</span>
                                 <h3 class="h6 fw-bold text-dark mb-1">Rutas de entrega</h3>
