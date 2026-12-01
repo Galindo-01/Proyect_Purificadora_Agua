@@ -60,12 +60,96 @@
     </header>
 
     <main>
-        <section id="presentacion" class="py-5 bg-light">
-            <div class="container">
-                <h1 class="h3 fw-bold text-dark mb-2">Agua Purificada de Calidad para tu Hogar </h1>
-                <p class="text-muted mb-0">
-                    Producción, purificación, envasado y distribución confiable con los más altos estándares de higiene.
-                </p>
+        {{-- Sección Hero: imagen de agua purificada y llamado a la acción principal --}}
+        <section id="inicio" class="py-5 bg-light border-bottom">
+            <div class="container py-3">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <span class="badge text-bg-primary mb-3 px-3 py-2">
+                            Purificación y Distribución Confiable
+                        </span>
+                        <h1 class="display-5 fw-bold text-dark mb-3">
+                            Agua purificada fresca y segura para tu hogar y negocio
+                        </h1>
+                        <p class="lead text-secondary mb-4">
+                            Envasamos y distribuimos agua purificada bajo estrictos controles de calidad,
+                            ofreciendo presentaciones prácticas y entregas puntuales para clientes residenciales
+                            y empresariales.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#cotizacion" class="btn btn-primary btn-lg px-4">
+                                Solicitar cotización
+                            </a>
+                            <a href="#presentaciones" class="btn btn-outline-primary btn-lg px-4">
+                                Ver presentaciones
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm overflow-hidden">
+                            <img
+                                src="{{ asset('images/hero-agua-purificada.jpg') }}"
+                                alt="Agua purificada lista para consumo y distribución"
+                                class="img-fluid w-100"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="presentacion" class="py-5 bg-white">
+            <div class="container py-2">
+                <div class="row justify-content-center text-center mb-4">
+                    <div class="col-lg-8">
+                        <h2 class="h2 fw-bold text-dark mb-3">Presentación de la empresa</h2>
+                        <p class="text-secondary mb-0">
+                            Somos una empresa dedicada a la producción, purificación, envasado y distribución
+                            de agua purificada. Reemplazamos controles manuales dispersos por procesos
+                            organizados para garantizar calidad constante en cada entrega.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row g-4 pt-2">
+                    <div class="col-md-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="h5 fw-bold text-primary mb-2">Purificación certificada</h3>
+                                <p class="text-muted mb-0">
+                                    Procesos de filtración, desinfección y monitoreo continuo para asegurar
+                                    agua cristalina, sin olores ni sabores indeseados.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="h5 fw-bold text-primary mb-2">Higiene en el envasado</h3>
+                                <p class="text-muted mb-0">
+                                    Manipulación cuidadosa de garrafones y botellas en áreas limpias y
+                                    equipos revisados periódicamente.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="h5 fw-bold text-primary mb-2">Entrega oportuna</h3>
+                                <p class="text-muted mb-0">
+                                    Atención directa a hogares, comercios y oficinas con rutas de distribución
+                                    planificadas y planes recurrentes.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
