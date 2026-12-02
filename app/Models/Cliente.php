@@ -26,8 +26,8 @@ class Cliente extends Model
         'estado' => 'boolean',
     ];
 
-    public function equipos(): HasMany
+    public function pedidos(): HasMany
     {
-        return $this->hasMany(Equipo::class);
+        return $this->hasMany(Pedido::class);
     }
 }
