@@ -22,8 +22,9 @@ class EquipoFactory extends Factory
     return [
         'codigo'              => fake()->unique()->bothify('EQ-###'),
         'nombre'              => fake()->words(2, true),
-        'tipo'                => fake()->randomElement(['Dispensador', 'Filtro', 'Bomba', 'Enfriador']),
+        'categoria'           => fake()->randomElement(['Dispensador', 'Filtro', 'Bomba', 'Enfriador']),
         'descripcion'         => fake()->sentence(),
+        'fecha_adquisicion' => fake()->date(),
         'cantidad_total'      => $total,
         'cantidad_disponible' => fake()->numberBetween(0, $total),
         'estado'              => fake()->randomElement(['Activo', 'En mantenimiento', 'Fuera de servicio']),

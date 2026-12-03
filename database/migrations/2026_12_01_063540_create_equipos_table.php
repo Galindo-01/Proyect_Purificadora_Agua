@@ -13,12 +13,13 @@ return new class extends Migration
     {
         Schema::create('equipos', function (Blueprint $table) {
             $table->id();
-            $table->string('codigo')->unique();
             $table->string('nombre');
-            $table->string('tipo');
+            $table->string('categoria');
             $table->text('descripcion')->nullable();
+            $table->string('codigo')->unique();
             $table->integer('cantidad_total');
             $table->integer('cantidad_disponible');
+            $table->date('fecha_adquisicion')->nullable();
             $table->string('estado');
             $table->timestamps();
             });
