@@ -13,11 +13,12 @@ class Equipo extends Model
     protected $fillable = [
         'codigo',
         'nombre',
-        'tipo',
+        'categoria',
         'descripcion',
+        'fecha_adquisicion',
         'cantidad_total',
         'cantidad_disponible',
         'estado',
-        
+
     ];
 }
