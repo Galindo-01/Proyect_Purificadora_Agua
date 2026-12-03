@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('pagos', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('pedido_id')->constrained('pedidos')->cascadeOnDelete();
+            $table->date('fecha_pago');
+            $table->decimal('monto', 10, 2);
+            $table->string('metodo_pago');
+            $table->string('references')->nullable();
+            $table->text('observacion')->nullable();
             $table->timestamps();
         });
     }
