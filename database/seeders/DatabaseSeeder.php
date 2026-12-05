@@ -15,7 +15,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            ClienteSeeder::class,
+            ProductoSeeder::class,
+            EquipoSeeder::class,
+            PaqueteSeeder::class,
+
+        ]);
 
         User::factory()->create([
             'name' => 'Test User',
