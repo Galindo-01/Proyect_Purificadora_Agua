@@ -24,11 +24,9 @@
                 </div>
             </div>
 
-            <div class="col-lg-6">
-                <div class="card border-0 shadow-sm overflow-hidden">
-                    <img src="{{ asset('image/dagal-purificada.png') }}"
-                        alt="Agua purificada lista para consumo y distribución" class="img-fluid w-100">
-                </div>
+            <div class="col-lg-6 text-center">
+                <img src="{{ asset('image/dagal-purificada.png') }}"
+                    alt="Agua purificada lista para consumo y distribución" class="img-fluid w-100">
             </div>
         </div>
     </div>

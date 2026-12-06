@@ -11,8 +11,8 @@
             </div>
         </div>
 
-        <div class="row g-4 pt-2">
-            <div class="col-md-4">
+        <div class="row g-4 pt-2 justify-content-center">
+            <div class="col-12 col-md-6">
                 <div class="card h-100 border shadow-sm">
                     <div class="card-body p-4">
                         <h3 class="h5 fw-bold text-primary mb-2">Purificación certificada</h3>
@@ -24,7 +24,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-12 col-md-6">
                 <div class="card h-100 border shadow-sm">
                     <div class="card-body p-4">
                         <h3 class="h5 fw-bold text-primary mb-2">Higiene en el envasado</h3>
@@ -36,7 +36,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-12 col-md-6">
                 <div class="card h-100 border shadow-sm">
                     <div class="card-body p-4">
                         <h3 class="h5 fw-bold text-primary mb-2">Entrega oportuna</h3>
