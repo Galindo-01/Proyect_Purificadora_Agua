@@ -42,6 +42,27 @@
                         <li class="nav-item">
                             <a class="nav-link" href="#cotizacion">Cotizar</a>
                         </li>
+                        {{-- REEMPLAZA DESDE AQUÍ --}}
+                        @auth
+                            <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
+                                <a href="{{ url('/dashboard') }}" class="btn btn-primary btn-sm px-3">
+                                    Ir al Panel ({{ Auth::user()->name }})
+                                </a>
+                                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="btn btn-outline-danger btn-sm px-3">
+                                        Cerrar sesión
+                                    </button>
+                                </form>
+                            </li>
+                        @else
+                            <li class="nav-item ms-lg-2">
+                                <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm px-3">
+                                    Iniciar sesión
+                                </a>
+                            </li>
+                        @endauth
+                        {{-- HASTA AQUÍ --}}
                     </ul>
 
                     <div class="d-flex gap-2 ms-lg-3">
@@ -66,14 +87,14 @@
 
         @include('landing-page.partes.galeria')
 
-       @include('landing-page.partes.formulario_cotizacion')
+        @include('landing-page.partes.formulario_cotizacion')
 
 
     </main>
 
     @include('landing-page.partes.footer')
 
-    
+
 </body>
 
 </html>
