@@ -10,8 +10,8 @@
             </div>
         </div>
 
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-4">
+        <div class="row g-4 justify-content-center">
+            <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100 border shadow-sm paquete-card">
                     <div class="card-body d-flex flex-column p-4">
                         <h3 class="h5 fw-bold text-dark mb-2">Hogar básico</h3>
@@ -26,7 +26,7 @@
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-4">
+            <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100 border shadow-sm paquete-card">
                     <div class="card-body d-flex flex-column p-4">
                         <h3 class="h5 fw-bold text-dark mb-2">Hogar familiar</h3>
@@ -41,7 +41,7 @@
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-4">
+            <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100 border shadow-sm paquete-card">
                     <div class="card-body d-flex flex-column p-4">
                         <h3 class="h5 fw-bold text-dark mb-2">Oficina pequeña</h3>
@@ -56,7 +56,7 @@
                 </div>
             </div>
 
-            <div class="col-md-6">
+            <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100 border shadow-sm paquete-card">
                     <div class="card-body d-flex flex-column p-4">
                         <h3 class="h5 fw-bold text-dark mb-2">Oficina empresarial</h3>
@@ -71,7 +71,7 @@
                 </div>
             </div>
 
-            <div class="col-md-6">
+            <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100 border shadow-sm paquete-card">
                     <div class="card-body d-flex flex-column p-4">
                         <h3 class="h5 fw-bold text-dark mb-2">Distribución mensual</h3>

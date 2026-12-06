@@ -25,10 +25,10 @@
                 <div class="collapse navbar-collapse" id="navbarLanding">
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mb-3 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="#presentacion">Nosotros</a>
+                            <a class="nav-link" href="#inicio">Nosotros</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#presentaciones">Presentaciones</a>
+                            <a class="nav-link" href="#presentacion">Presentaciones</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#distribucion">Distribución</a>

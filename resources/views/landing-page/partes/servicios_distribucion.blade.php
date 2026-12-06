@@ -15,8 +15,8 @@
             </div>
 
             <div class="col-lg-7">
-                <div class="row g-3">
-                    <div class="col-md-6">
+                <div class="row g-3 justify-content-center">
+                    <div class="col-12 col-sm-6">
                         <div class="card h-100 border shadow-sm">
                             <div class="card-body p-4">
                                 <h3 class="h6 fw-bold text-primary mb-2">Entrega a domicilio</h3>
@@ -27,7 +27,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-12 col-sm-6">
                         <div class="card h-100 border shadow-sm">
                             <div class="card-body p-4">
                                 <h3 class="h6 fw-bold text-primary mb-2">Abastecimiento empresarial</h3>
@@ -38,7 +38,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-12 col-sm-6">
                         <div class="card h-100 border shadow-sm">
                             <div class="card-body p-4">
                                 <h3 class="h6 fw-bold text-primary mb-2">Entregas programadas</h3>
@@ -49,7 +49,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-12 col-sm-6">
                         <div class="card h-100 border shadow-sm">
                             <div class="card-body p-4">
                                 <h3 class="h6 fw-bold text-primary mb-2">Pedidos bajo demanda</h3>
