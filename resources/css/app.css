@@ -1,7 +1,3 @@
-@import 'bootstrap/dist/css/bootstrap.min.css';
-
-/* Estilos propios del proyecto */
-
-body {
-    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
