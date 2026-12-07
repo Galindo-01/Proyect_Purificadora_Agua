@@ -94,7 +94,7 @@
                                 <span class="fw-semibold">{{ $equipo->cantidad_disponible }}</span> / {{ $equipo->cantidad_total }}
                             </td>
                             <td>
-                                {{ $equipo->fecha_adquisicion ? $equipo->fecha_adquisicion->format('d/m/Y') : 'Sin fecha' }}
+                                {{ $equipo->fecha_adquisicion ?: 'Sin fecha' }}
                             </td>
                             <td>
                                 @php

@@ -33,7 +33,7 @@
                         <div class="col-sm-6">
                             <small class="text-muted d-block">Fecha de adquisición</small>
                             <span class="fw-semibold">
-                                {{ $equipo->fecha_adquisicion ? $equipo->fecha_adquisicion->format('d/m/Y') : 'No especificada' }}
+                                {{ $equipo->fecha_adquisicion ?: 'No especificada' }}
                             </span>
                         </div>
 

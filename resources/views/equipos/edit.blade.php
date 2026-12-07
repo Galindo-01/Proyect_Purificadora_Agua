@@ -91,7 +91,7 @@
                                 <label for="fecha_adquisicion" class="form-label fw-semibold">Fecha de adquisición</label>
                                 <input type="date" id="fecha_adquisicion" name="fecha_adquisicion"
                                        class="form-control @error('fecha_adquisicion') is-invalid @enderror"
-                                       value="{{ old('fecha_adquisicion', $equipo->fecha_adquisicion?->format('Y-m-d')) }}">
+                                       value="{{ old('fecha_adquisicion', $equipo->fecha_adquisicion) }}">
                                 @error('fecha_adquisicion')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
