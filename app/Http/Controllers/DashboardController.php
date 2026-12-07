@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+
 use App\Models\Pago;
 use App\Models\Cliente;
 use App\Models\Pedido;
@@ -10,33 +10,85 @@ use App\Models\Producto;
 
 class DashboardController extends Controller
 {
-    $sinEntregar = ['Confirmado', 'En preparacion', 'Pendiente', 'En distribucion'];
-    $Ingresos = Pago::sum('monto');
-    $totalPedido = Pedido::whereNotIn('estado', ['Cancelado'])->sum('total');
+    public function index()
+    {
+        $clientes = Cliente::count();
+        $pedidos = Pedido::count();
+        $pendientes = Pedido::where('estado', 'Pendiente')->count();
+        $distribucion_count = Pedido::where('estado', 'En distribución')->count();
+        $ingresos = Pago::sum('monto');
 
-    $pagoValido = Pago::whereHas ('pedido', function ($query) { 
-        return $query->whereNotIn('estado', ['Cancelado']);
-    });
-    
-    $tarjetas = [
-      'clientes' => Cliente::count(),
-      'pedidos' => Pedido::count(),
-      'pedientes' => Pedido::where('estado', 'Pediente')->count(),
-      'sinEntregar' => Pedido::whereIn('estado', $sinEntregar)->count(),
+        
+        $total_pedidos = Pedido::whereNotIn('estado', ['Cancelado'])->sum('total');
+        $pagado = Pago::whereHas('pedido', function ($query) {
+            $query->whereNotIn('estado', ['Cancelado']);
+        })->sum('monto');
+        $saldo = $total_pedidos - $pagado;
 
-      'ingresos' => $Ingresos,
-      'saldo' => $totalPedido - $pagoValido,
-      'distribucion' => Pedido::where('estado', 'En distribucion')->count(),
-      'productosActivos' => Producto::where('estado', true)->count(),
-      'productosConstock' => Producto::where('existencias', '>', 0)->count(),
-    ];
+        $productos_activos = Producto::where('estado', true)->count();
+        $productos_stock = Producto::where('existencia', '>', 0)->count();
 
-    $pedidoMes = $this->serie(
-        Pedido::selectRaw("Date_Format(fecha_pedido,'2027/11') as mes_anio, count(*) as total, SUM(monto) as total_dinero")
-        ->groupBy('mes_anio')
-        ->orderBy('mes_anio', 'asc')
-        ->get()
-    );
 
-    
+        $meses = [];
+        $pedidos_por_mes = [];
+        $ingresos_por_mes = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $mes = now()->startOfMonth()->subMonths($i);
+
+            $meses[] = $mes->format('m/Y');
+
+            $pedidos_por_mes[] = Pedido::whereYear('fecha_pedido', $mes->year)
+                ->whereMonth('fecha_pedido', $mes->month)
+                ->count();
+
+            $ingresos_por_mes[] = (float) Pago::whereYear('fecha_pago', $mes->year)
+                ->whereMonth('fecha_pago', $mes->month)
+                ->sum('monto');
+        }
+
+        $por_estado = Pedido::selectRaw('estado, count(*) as total')
+            ->groupBy('estado')
+            ->pluck('total', 'estado');
+
+        $estados = $por_estado->keys();
+        $estados_total = $por_estado->values();
+
+        $top_clientes = Cliente::whereHas('pedidos')
+            ->withCount('pedidos')
+            ->orderBy('pedidos_count', 'desc')
+            ->take(5)
+            ->get();
+
+       
+        $ultimos_pedidos = Pedido::with('cliente')
+            ->orderBy('fecha_pedido', 'desc')
+            ->take(5)
+            ->get();
+
+       
+        $productos_vendidos = Producto::withSum('pedidos as unidades', 'pedido_producto.cantidad')
+            ->orderBy('unidades', 'desc')
+            ->take(5)
+            ->get();
+
+        return view('dashboard', compact([
+            'clientes_count',
+            'pedidos_count',
+            'pendientes_count',
+            'distribucion_count',
+            'ingresos',
+            'saldo',
+            'productos_activos',
+            'productos_stock',
+            'meses',
+            'pedidos_por_mes',
+            'ingresos_por_mes',
+            'estados',
+            'estados_total',
+            'top_clientes',
+            'ultimos_pedidos',
+            'productos_vendidos',
+        ]));
+    }
 }
