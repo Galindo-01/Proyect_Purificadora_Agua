@@ -3,15 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Models\Paquete;
+use App\Models\Producto;
 use Illuminate\Http\Request;
 
 class LandingController extends Controller
 {
     public function index()
     {
-        $paquetes = Paquete::with('productos')->where('estado', true)->get();
+        $productos = Producto::where('estado', true)
+            ->orderBy('precio_venta', 'asc')
+            ->get();
 
-        return view('landing-page.landing', compact('paquetes'));
+        $paquetes = Paquete::with('productos')
+            ->where('estado', true)
+            ->get();
+
+        return view('landing-page.landing', compact('productos', 'paquetes'));
     }
 
     public function enviarCotizacion(Request $request)

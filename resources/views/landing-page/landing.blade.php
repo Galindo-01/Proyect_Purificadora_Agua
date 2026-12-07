@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <title>Purificadora de agua</title>
+    <title>AGUA DAGAL - Purificadora de Agua</title>
 </head>
 
 <body>
@@ -25,10 +25,10 @@
                 <div class="collapse navbar-collapse" id="navbarLanding">
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mb-3 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="#inicio">Nosotros</a>
+                            <a class="nav-link" href="#presentacion">Nosotros</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#presentacion">Presentaciones</a>
+                            <a class="nav-link" href="#presentaciones">Presentaciones</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#distribucion">Distribución</a>
@@ -42,10 +42,10 @@
                         <li class="nav-item">
                             <a class="nav-link" href="#cotizacion">Cotizar</a>
                         </li>
-                        {{-- REEMPLAZA DESDE AQUÍ --}}
+
                         @auth
                             <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
-                                <a href="{{ url('/dashboard') }}" class="btn btn-primary btn-sm px-3">
+                                <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm px-3">
                                     Ir al Panel ({{ Auth::user()->name }})
                                 </a>
                                 <form method="POST" action="{{ route('logout') }}" class="d-inline">
@@ -62,7 +62,6 @@
                                 </a>
                             </li>
                         @endauth
-                        {{-- HASTA AQUÍ --}}
                     </ul>
 
                     <div class="d-flex gap-2 ms-lg-3">
@@ -76,10 +75,11 @@
     </header>
 
     <main>
-
         @include('landing-page.partes.inicio')
 
         @include('landing-page.partes.presentacion')
+
+        @include('landing-page.partes.presentaciones')
 
         @include('landing-page.partes.servicios_distribucion')
 
@@ -88,13 +88,9 @@
         @include('landing-page.partes.galeria')
 
         @include('landing-page.partes.formulario_cotizacion')
-
-
     </main>
 
     @include('landing-page.partes.footer')
-
-
 </body>
 
 </html>
