@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\PaqueteController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,9 +12,18 @@ Route::post('/cotizacion', [LandingController::class, 'enviarCotizacion'])->name
 Route::middleware('auth')->group(function () {
     Route::resource('equipos', EquipoController::class);
 
+    
+    Route::get('/paquetes', [PaqueteController::class, 'index'])->name('paquetes.index');
+    Route::get('/paquetes/create', [PaqueteController::class, 'create'])->name('paquetes.create');
+    Route::post('/paquetes', [PaqueteController::class, 'store'])->name('paquetes.store');
+    Route::get('/paquetes/{paquete}', [PaqueteController::class, 'show'])->name('paquetes.show');
+    Route::get('/paquetes/{paquete}/edit', [PaqueteController::class, 'edit'])->name('paquetes.edit');
+    Route::put('/paquetes/{paquete}', [PaqueteController::class, 'update'])->name('paquetes.update');
+    Route::delete('/paquetes/{paquete}', [PaqueteController::class, 'destroy'])->name('paquetes.destroy');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
