@@ -124,44 +124,58 @@
                                          interés</label>
                                      <select id="interes" name="interes"
                                          class="form-select @error('interes') is-invalid @enderror" required>
-                                         <option value="">Selecciona una presentación o paquete...
-                                         </option>
-                                         <option value="Garrafón de 5 galones"
-                                             {{ old('interes') === 'Garrafón de 5 galones' ? 'selected' : '' }}>
-                                             Garrafón de 5 galones
-                                         </option>
-                                         <option value="Botella de 1 galón"
-                                             {{ old('interes') === 'Botella de 1 galón' ? 'selected' : '' }}>
-                                             Botella de 1 galón
-                                         </option>
-                                         <option value="Botella de 1 litro"
-                                             {{ old('interes') === 'Botella de 1 litro' ? 'selected' : '' }}>
-                                             Botella de 1 litro
-                                         </option>
-                                         <option value="Botella de 500 ml"
-                                             {{ old('interes') === 'Botella de 500 ml' ? 'selected' : '' }}>
-                                             Botella de 500 ml
-                                         </option>
-                                         <option value="Paquete Hogar básico"
-                                             {{ old('interes') === 'Paquete Hogar básico' ? 'selected' : '' }}>
-                                             Paquete Hogar básico (2 garrafones)
-                                         </option>
-                                         <option value="Paquete Hogar familiar"
-                                             {{ old('interes') === 'Paquete Hogar familiar' ? 'selected' : '' }}>
-                                             Paquete Hogar familiar (4 garrafones)
-                                         </option>
-                                         <option value="Paquete Oficina pequeña"
-                                             {{ old('interes') === 'Paquete Oficina pequeña' ? 'selected' : '' }}>
-                                             Paquete Oficina pequeña (10 garrafones)
-                                         </option>
-                                         <option value="Paquete Oficina empresarial"
-                                             {{ old('interes') === 'Paquete Oficina empresarial' ? 'selected' : '' }}>
-                                             Paquete Oficina empresarial (20 garrafones)
-                                         </option>
-                                         <option value="Distribución mensual"
-                                             {{ old('interes') === 'Distribución mensual' ? 'selected' : '' }}>
-                                             Distribución mensual personalizada
-                                         </option>
+                                         <option value="">Selecciona una presentación o paquete...</option>
+
+                                         @if ((isset($productos) && $productos->count() > 0) || (isset($paquetes) && $paquetes->count() > 0))
+                                             @if (isset($productos) && $productos->count() > 0)
+                                                 <optgroup label="Presentaciones de agua">
+                                                     @foreach ($productos as $producto)
+                                                         <option value="{{ $producto->nombre }}"
+                                                             {{ old('interes') === $producto->nombre ? 'selected' : '' }}>
+                                                             {{ $producto->nombre }} (L
+                                                             {{ number_format($producto->precio_venta, 2) }})
+                                                         </option>
+                                                     @endforeach
+                                                 </optgroup>
+                                             @endif
+
+                                             @if (isset($paquetes) && $paquetes->count() > 0)
+                                                 <optgroup label="Paquetes comerciales">
+                                                     @foreach ($paquetes as $paquete)
+                                                         <option value="Paquete {{ $paquete->nombre }}"
+                                                             {{ old('interes') === 'Paquete ' . $paquete->nombre ? 'selected' : '' }}>
+                                                             Paquete {{ $paquete->nombre }} (L
+                                                             {{ number_format($paquete->precio, 2) }})
+                                                         </option>
+                                                     @endforeach
+                                                 </optgroup>
+                                             @endif
+                                         @else
+                                             <option value="Garrafón de 5 galones"
+                                                 {{ old('interes') === 'Garrafón de 5 galones' ? 'selected' : '' }}>
+                                                 Garrafón de 5 galones</option>
+                                             <option value="Botella de 1 galón"
+                                                 {{ old('interes') === 'Botella de 1 galón' ? 'selected' : '' }}>
+                                                 Botella de 1 galón</option>
+                                             <option value="Botella de 1 litro"
+                                                 {{ old('interes') === 'Botella de 1 litro' ? 'selected' : '' }}>
+                                                 Botella de 1 litro</option>
+                                             <option value="Botella de 500 ml"
+                                                 {{ old('interes') === 'Botella de 500 ml' ? 'selected' : '' }}>Botella
+                                                 de 500 ml</option>
+                                             <option value="Paquete Hogar básico"
+                                                 {{ old('interes') === 'Paquete Hogar básico' ? 'selected' : '' }}>
+                                                 Paquete Hogar básico (2 garrafones)</option>
+                                             <option value="Paquete Hogar familiar"
+                                                 {{ old('interes') === 'Paquete Hogar familiar' ? 'selected' : '' }}>
+                                                 Paquete Hogar familiar (4 garrafones)</option>
+                                             <option value="Paquete Oficina pequeña"
+                                                 {{ old('interes') === 'Paquete Oficina pequeña' ? 'selected' : '' }}>
+                                                 Paquete Oficina pequeña (10 garrafones)</option>
+                                             <option value="Paquete Oficina empresarial"
+                                                 {{ old('interes') === 'Paquete Oficina empresarial' ? 'selected' : '' }}>
+                                                 Paquete Oficina empresarial (20 garrafones)</option>
+                                         @endif
                                      </select>
                                      @error('interes')
                                          <div class="invalid-feedback">{{ $message }}</div>
