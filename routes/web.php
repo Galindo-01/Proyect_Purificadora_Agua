@@ -7,6 +7,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\PedidoController;
 
     Route::get('/', [LandingController::class, 'index'])->name('landing.index');
     Route::post('/cotizacion', [LandingController::class, 'enviarCotizacion'])
@@ -15,6 +16,12 @@ use App\Http\Controllers\ProductoController;
 
     Route::middleware('auth')->group(function () {
     Route::resource('equipos', EquipoController::class);
+
+    Route::get('/pedidos', [PedidoController::class, 'index'])->name('pedidos.index');
+    Route::get('/pedidos/create', [PedidoController::class, 'create'])->name('pedidos.create');
+    Route::post('/pedidos', [PedidoController::class, 'store'])->name('pedidos.store');
+    Route::get('/pedidos/{id}', [PedidoController::class, 'show'])->name('pedidos.show');
+    Route::put('/pedidos/{id}/estado', [PedidoController::class, 'cambiarEstado'])->name('pedidos.estado');
 
 
     Route::get('/paquetes', [PaqueteController::class, 'index'])->name('paquetes.index');
