@@ -6,6 +6,7 @@ use App\Http\Controllers\PaqueteController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\ProductoController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing.index');
 Route::post('/cotizacion', [LandingController::class, 'enviarCotizacion'])->name('landing.cotizacion');
@@ -31,4 +32,9 @@ Route::get('/clientes', [ClienteController::class, 'index'])->name('clientes.ind
 Route::post('/clientes', [ClienteController::class, 'store'])->name('clientes.store');
 Route::put('/clientes/{cliente}', [ClienteController::class, 'update'])->name('clientes.update');
 Route::delete('/clientes/{cliente}', [ClienteController::class, 'destroy'])->name('clientes.destroy');
+
+Route::get('/productos', [ProductoController::class, 'index'])->name('productos.index');
+Route::post('/productos', [ProductoController::class, 'store'])->name('productos.store');
+Route::put('/productos/{producto}', [ProductoController::class, 'update'])->name('productos.update');
+Route::delete('/productos/{producto}', [ProductoController::class, 'destroy'])->name('productos.destroy');
 require __DIR__ . '/auth.php';

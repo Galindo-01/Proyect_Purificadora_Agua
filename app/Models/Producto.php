@@ -27,8 +27,14 @@ class Producto extends Model
         'estado' => 'boolean',
     ];
 
-    public function clientes(): BelongsToMany
+    public function paquetes(): BelongsToMany
     {
-        return $this->belongsToMany(Cliente::class, 'cliente_producto', 'producto_id', 'cliente_id');
+        return $this->belongsToMany(Paquete::class, 'paquete_producto')->withPivot('cantidad');
+    }
+
+    public function pedidos(): BelongsToMany
+    {
+        return $this->belongsToMany(Pedido::class, 'pedido_producto')
+            ->withPivot('cantidad', 'precio_unitario', 'subtotal');
     }
 }
