@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ProductoSeeder::class,
             EquipoSeeder::class,
             PaqueteSeeder::class,
+            PedidoSeeder::class,
 
         ]);
 
