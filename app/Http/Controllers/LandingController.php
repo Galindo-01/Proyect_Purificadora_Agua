@@ -55,89 +55,60 @@ class LandingController extends Controller
             'fecha_entrega.after_or_equal' => 'La fecha de entrega no puede ser anterior a hoy.',
         ]);
 
-        
-        $cantidadesSeleccionadas = collect($validated['productos'] ?? [])
-            ->map(fn ($qty) => (int) $qty)
-            ->filter(fn ($qty) => $qty > 0);
+        // El formulario manda productos[id] = cantidad.
+        // Lo convertimos a la lista que espera Pedido::registrar,
+        // y solo dejamos productos activos que existan y con cantidad mayor a 0.
+        $idsValidos = Producto::where('estado', true)->pluck('id')->all();
+        $productos = [];
 
-        
-        if (empty($validated['paquete_id']) && $cantidadesSeleccionadas->isEmpty()) {
+        foreach ($validated['productos'] ?? [] as $productoId => $cantidad) {
+            if ((int) $cantidad > 0 && in_array((int) $productoId, $idsValidos)) {
+                $productos[] = [
+                    'producto_id' => (int) $productoId,
+                    'cantidad'    => (int) $cantidad,
+                ];
+            }
+        }
+
+        if (empty($validated['paquete_id']) && empty($productos)) {
             return back()
                 ->withErrors(['pedido' => 'Debes seleccionar un paquete o indicar la cantidad de al menos un producto suelto.'])
                 ->withInput();
         }
 
-        $pedidoCreado = DB::transaction(function () use ($validated, $cantidadesSeleccionadas) {
-           
-            $cliente = Cliente::updateOrCreate(
+        $pedido = DB::transaction(function () use ($validated, $productos) {
+            // Si el correo ya existe, usamos ese cliente SIN modificar sus datos
+            $cliente = Cliente::firstOrCreate(
                 ['correo_electronico' => $validated['correo_electronico']],
                 [
-                    'nombre' => $validated['nombre'],
-                    'tipo_cliente' => $validated['tipo_cliente'],
-                    'identidad' => $validated['identidad'] ?? null,
-                    'telefono' => $validated['telefono'],
-                    'direccion' => $validated['direccion'],
+                    'nombre'         => $validated['nombre'],
+                    'tipo_cliente'   => $validated['tipo_cliente'],
+                    'identidad'      => $validated['identidad'] ?? null,
+                    'telefono'       => $validated['telefono'],
+                    'direccion'      => $validated['direccion'],
                     'nombre_empresa' => $validated['tipo_cliente'] === 'Empresa'
                         ? ($validated['nombre_empresa'] ?? null)
                         : null,
-                    'estado' => true,
+                    'estado'         => true,
                 ]
             );
 
-            
-            $subtotal = 0;
-
-            if (!empty($validated['paquete_id'])) {
-                $paquete = Paquete::findOrFail($validated['paquete_id']);
-                $subtotal += (float) $paquete->precio;
-            }
-
-            $productosDb = Producto::whereIn('id', $cantidadesSeleccionadas->keys())->get()->keyBy('id');
-            $pivotData = [];
-
-            foreach ($cantidadesSeleccionadas as $productoId => $cantidad) {
-                if (isset($productosDb[$productoId])) {
-                    $producto = $productosDb[$productoId];
-                    $precioUnitario = (float) $producto->precio_venta;
-                    $lineaSubtotal = round($precioUnitario * $cantidad, 2);
-
-                    $subtotal += $lineaSubtotal;
-                    $pivotData[$productoId] = [
-                        'cantidad' => $cantidad,
-                        'precio_unitario' => $precioUnitario,
-                        'subtotal' => $lineaSubtotal,
-                    ];
-                }
-            }
-
-            $siguienteNumero = (Pedido::max('id') ?? 0) + 1;
-            $numeroPedido = 'PED-' . now()->format('Ymd') . '-' . str_pad((string) $siguienteNumero, 4, '0', STR_PAD_LEFT);
-
-           
-            $pedido = Pedido::create([
-                'cliente_id' => $cliente->id,
-                'paquete_id' => $validated['paquete_id'] ?? null,
-                'numero_pedido' => $numeroPedido,
-                'fecha_pedido' => now()->toDateString(),
-                'fecha_entrega' => $validated['fecha_entrega'] ?? null,
-                'direccion_entrega' => $validated['direccion_entrega'],
-                'subtotal' => round($subtotal, 2),
-                'descuento' => 0,
-                'total' => round($subtotal, 2),
-                'estado' => 'Pendiente',
-                'observaciones' => $validated['observaciones'] ?? null,
-            ]);
-
-            if (!empty($pivotData)) {
-                $pedido->productos()->attach($pivotData);
-            }
-
-            return $pedido;
+            // Mismo método que usa el empleado en el sistema
+            return Pedido::registrar(
+                [
+                    'cliente_id'        => $cliente->id,
+                    'fecha_entrega'     => $validated['fecha_entrega'] ?? null,
+                    'direccion_entrega' => $validated['direccion_entrega'],
+                    'observaciones'     => $validated['observaciones'] ?? null,
+                ],
+                $productos,
+                $validated['paquete_id'] ?? null
+            );
         });
 
         return redirect('/#cotizacion')->with(
             'cotizacion_enviada',
-            "¡Pedido {$pedidoCreado->numero_pedido} registrado con éxito! Total estimado: L " . number_format($pedidoCreado->total, 2) . ". Nos pondremos en contacto contigo pronto."
+            "¡Pedido {$pedido->numero_pedido} registrado con éxito! Total estimado: L " . number_format($pedido->total, 2) . ". Nos pondremos en contacto contigo pronto."
         );
     }
 }
