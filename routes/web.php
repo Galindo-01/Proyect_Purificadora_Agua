@@ -14,7 +14,7 @@ Route::post('/cotizacion', [LandingController::class, 'enviarCotizacion'])->name
 Route::middleware('auth')->group(function () {
     Route::resource('equipos', EquipoController::class);
 
-    
+
     Route::get('/paquetes', [PaqueteController::class, 'index'])->name('paquetes.index');
     Route::get('/paquetes/create', [PaqueteController::class, 'create'])->name('paquetes.create');
     Route::post('/paquetes', [PaqueteController::class, 'store'])->name('paquetes.store');
@@ -26,15 +26,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/clientes', [ClienteController::class, 'index'])->name('clientes.index');
+    Route::post('/clientes', [ClienteController::class, 'store'])->name('clientes.store');
+    Route::put('/clientes/{cliente}', [ClienteController::class, 'update'])->name('clientes.update');
+    Route::delete('/clientes/{cliente}', [ClienteController::class, 'destroy'])->name('clientes.destroy');
+
+    Route::get('/productos', [ProductoController::class, 'index'])->name('productos.index');
+    Route::post('/productos', [ProductoController::class, 'store'])->name('productos.store');
+    Route::put('/productos/{producto}', [ProductoController::class, 'update'])->name('productos.update');
+    Route::delete('/productos/{producto}', [ProductoController::class, 'destroy'])->name('productos.destroy');
 });
 
-Route::get('/clientes', [ClienteController::class, 'index'])->name('clientes.index');
-Route::post('/clientes', [ClienteController::class, 'store'])->name('clientes.store');
-Route::put('/clientes/{cliente}', [ClienteController::class, 'update'])->name('clientes.update');
-Route::delete('/clientes/{cliente}', [ClienteController::class, 'destroy'])->name('clientes.destroy');
 
-Route::get('/productos', [ProductoController::class, 'index'])->name('productos.index');
-Route::post('/productos', [ProductoController::class, 'store'])->name('productos.store');
-Route::put('/productos/{producto}', [ProductoController::class, 'update'])->name('productos.update');
-Route::delete('/productos/{producto}', [ProductoController::class, 'destroy'])->name('productos.destroy');
 require __DIR__ . '/auth.php';
