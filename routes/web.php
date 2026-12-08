@@ -25,7 +25,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/pedidos/{id}', [PedidoController::class, 'show'])->name('pedidos.show');
     Route::put('/pedidos/{id}/estado', [PedidoController::class, 'cambiarEstado'])->name('pedidos.estado');
 
-
     Route::get('/paquetes', [PaqueteController::class, 'index'])->name('paquetes.index');
     Route::get('/paquetes/create', [PaqueteController::class, 'create'])->name('paquetes.create');
     Route::post('/paquetes', [PaqueteController::class, 'store'])->name('paquetes.store');
@@ -48,15 +47,22 @@ Route::middleware('auth')->group(function () {
     Route::put('/productos/{producto}', [ProductoController::class, 'update'])->name('productos.update');
     Route::delete('/productos/{producto}', [ProductoController::class, 'destroy'])->name('productos.destroy');
 
-    Route::get('/pagos', [PagosController::class, 'index'])->name('pagos.index');
-    Route::get('/pagos/estado', [PagosController::class, 'estado'])->name('pagos.estado');
-    Route::get('/pagos/create', [PagosController::class, 'create'])->name('pagos.create');
-    Route::post('/pagos', [PagosController::class, 'store'])->name('pagos.store');
-    Route::get('/pagos/{pago}/edit', [PagosController::class, 'edit'])->name('pagos.edit');
-    Route::put('/pagos/{pago}', [PagosController::class, 'update'])->name('pagos.update');
-    Route::delete('/pagos/{pago}', [PagosController::class, 'destroy'])->name('pagos.destroy');
-});
+    Route::middleware(function ($request, $next) {
+        if ($request->user()?->email === 'empleado@dagal.com') {
+            abort(403, 'Acceso restringido: el perfil de empleado no tiene permiso para el módulo de pagos.');
+        }
 
+        return $next($request);
+    })->group(function () {
+        Route::get('/pagos', [PagosController::class, 'index'])->name('pagos.index');
+        Route::get('/pagos/estado', [PagosController::class, 'estado'])->name('pagos.estado');
+        Route::get('/pagos/create', [PagosController::class, 'create'])->name('pagos.create');
+        Route::post('/pagos', [PagosController::class, 'store'])->name('pagos.store');
+        Route::get('/pagos/{pago}/edit', [PagosController::class, 'edit'])->name('pagos.edit');
+        Route::put('/pagos/{pago}', [PagosController::class, 'update'])->name('pagos.update');
+        Route::delete('/pagos/{pago}', [PagosController::class, 'destroy'])->name('pagos.destroy');
+    });
+});
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 require __DIR__ . '/auth.php';

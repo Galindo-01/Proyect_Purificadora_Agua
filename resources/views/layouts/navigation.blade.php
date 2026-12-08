@@ -55,7 +55,7 @@
                     </li>
                 @endif
 
-                @if (Route::has('pagos.index'))
+                @if (Route::has('pagos.index') && Auth::user()->email !== 'empleado@dagal.com')
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('pagos.*') ? 'active fw-semibold' : '' }}"
                             href="{{ route('pagos.index') }}">
