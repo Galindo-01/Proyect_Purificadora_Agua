@@ -5,16 +5,17 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\PaqueteController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\PedidoController;
 
-    Route::get('/', [LandingController::class, 'index'])->name('landing.index');
-    Route::post('/cotizacion', [LandingController::class, 'enviarCotizacion'])
+Route::get('/', [LandingController::class, 'index'])->name('landing.index');
+Route::post('/cotizacion', [LandingController::class, 'enviarCotizacion'])
     ->middleware('throttle:5,1')
     ->name('landing.cotizacion');
 
-    Route::middleware('auth')->group(function () {
+Route::middleware('auth')->group(function () {
     Route::resource('equipos', EquipoController::class);
 
     Route::get('/pedidos', [PedidoController::class, 'index'])->name('pedidos.index');
@@ -48,4 +49,5 @@ use App\Http\Controllers\PedidoController;
 });
 
 
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 require __DIR__ . '/auth.php';
