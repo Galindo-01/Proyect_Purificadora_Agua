@@ -6,22 +6,33 @@ use Illuminate\Http\Request;
 use App\Models\Pago;
 use App\Models\Pedido;
 use Illuminate\Validation\Rule;
-class PagosController extends Controller
-{
-     private array $metodos = ['Efectivo', 'Transferencia bancaria', 'Depósito bancario', 'Pago con tarjeta'];
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-    
+class PagosController extends Controller implements HasMiddleware
+{
+    public static function middleware(): array
+    {
+        return [
+            function ($request, $next) {
+                if ($request->user()?->email === 'empleado@dagal.com') {
+                    abort(403, 'Acceso restringido: el perfil de empleado no tiene permiso para el módulo de pagos.');
+                }
+
+                return $next($request);
+            },
+        ];
+    }
+
+    private array $metodos = ['Efectivo', 'Transferencia bancaria', 'Depósito bancario', 'Pago con tarjeta'];
+
     public function index(Request $request)
     {
-       
         $query = Pago::with('pedido.cliente');
 
-        
         if ($request->filled('pedido_id')) {
             $query->where('pedido_id', $request->pedido_id);
         }
 
-        
         if ($request->filled('desde') && $request->filled('hasta')) {
             $query->whereBetween('fecha_pago', [$request->desde, $request->hasta]);
         } elseif ($request->filled('desde')) {
@@ -30,26 +41,21 @@ class PagosController extends Controller
             $query->where('fecha_pago', '<=', $request->hasta);
         }
 
-        
         if ($request->filled('fecha')) {
             $query->whereDate('fecha_pago', $request->fecha);
         }
 
-        
         if ($request->filled('metodos')) {
             $query->whereIn('metodo_pago', $request->metodos);
         }
 
-        
         $total_filtrado = (clone $query)->sum('monto');
 
-        
         $pagos = $query->orderBy('fecha_pago', 'desc')
             ->orderBy('id', 'desc')
             ->paginate(10)
             ->withQueryString();
 
-        
         $resumen = null;
         if ($request->filled('pedido_id')) {
             $pedido = Pedido::find($request->pedido_id);
@@ -69,7 +75,6 @@ class PagosController extends Controller
         return view('pagos.index', compact('pagos', 'pedidos', 'metodos', 'total_filtrado', 'resumen'));
     }
 
-    
     public function estado(Request $request)
     {
         $pedidos = Pedido::with('cliente')
@@ -89,7 +94,6 @@ class PagosController extends Controller
         return view('pagos.estado', compact('pedidos', 'filtro'));
     }
 
-    
     public function create(Request $request)
     {
         $pedidos = $this->pedidosConSaldo();
@@ -118,12 +122,10 @@ class PagosController extends Controller
             ->with('success', 'Pago registrado correctamente.');
     }
 
-    
     public function edit(Pago $pago)
     {
         $pago->load('pedido.cliente');
 
-       
         $pagado_otros = $pago->pedido->pagos()->where('id', '!=', $pago->id)->sum('monto');
         $disponible = $pago->pedido->total - $pagado_otros;
         $metodos = $this->metodos;
@@ -133,7 +135,6 @@ class PagosController extends Controller
 
     public function update(Request $request, Pago $pago)
     {
-       
         $request->merge(['pedido_id' => $pago->pedido_id]);
 
         $datos = $this->validar($request);
@@ -150,7 +151,6 @@ class PagosController extends Controller
             ->with('success', 'Pago actualizado correctamente.');
     }
 
-    
     public function destroy(Pago $pago)
     {
         $pago->delete();
@@ -160,7 +160,6 @@ class PagosController extends Controller
             ->with('success', 'Pago eliminado correctamente.');
     }
 
-    
     private function validar(Request $request): array
     {
         return $request->validate([
@@ -186,7 +185,6 @@ class PagosController extends Controller
         ]);
     }
 
-    
     private function errorDeSaldo(Pedido $pedido, $monto, $ignorar = null): ?string
     {
         if ($pedido->estado === 'Cancelado') {
@@ -206,7 +204,6 @@ class PagosController extends Controller
         return null;
     }
 
-    
     private function pedidosConSaldo()
     {
         return Pedido::with('cliente')
