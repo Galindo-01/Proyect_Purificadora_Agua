@@ -39,9 +39,6 @@
                         <li class="nav-item">
                             <a class="nav-link" href="#galeria">Galería</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#cotizacion">Cotizar</a>
-                        </li>
 
                         @auth
                             <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
@@ -66,7 +63,7 @@
 
                     <div class="d-flex gap-2 ms-lg-3">
                         <a href="#cotizacion" class="btn btn-primary btn-sm px-3">
-                            Solicitar cotización
+                            Realizar Pedido
                         </a>
                     </div>
                 </div>
