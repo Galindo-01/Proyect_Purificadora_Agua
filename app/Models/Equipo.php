@@ -7,22 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Equipo extends Model
 {
-<<<<<<< HEAD
-    use HasFactory;
-
-
-    protected $fillable = [
-        'nombre',
-        'categoria',
-        'descripcion',
-        'codigo',
-        'cantidad_total',
-        'cantidad_disponible',
-        'fecha_adquisicion',
-        'estado',
-    ];
-}
-=======
     /** @use HasFactory<\Database\Factories\EquipoFactory> */
     use HasFactory;
 
@@ -38,4 +22,3 @@ class Equipo extends Model
 
     ];
 }
->>>>>>> origin/pruebas

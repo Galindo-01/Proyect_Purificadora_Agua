@@ -1,42 +1,12 @@
 <?php
 
-<<<<<<< HEAD
-
-
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Casts\Attribute;
-=======
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
->>>>>>> origin/pruebas
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-<<<<<<< HEAD
-
-class Pedido extends Model
-{
-   
-
-    protected $fillable = [
-        'cliente_id',
-        'paquete_id',
-        'numero_pedido',
-        'fecha_pedido',
-        'fecha_entrega',
-        'direccion_entrega',
-        'subtotal',
-        'descuento',
-        'total',
-        'estado',
-        'observaciones',
-    ];
-
-    
-=======
 use Illuminate\Support\Facades\DB;
 
 class Pedido extends Model
@@ -60,53 +30,24 @@ class Pedido extends Model
 
 
     // Un pedido pertenece a un cliente
->>>>>>> origin/pruebas
     public function cliente(): BelongsTo
     {
         return $this->belongsTo(Cliente::class);
     }
 
-<<<<<<< HEAD
-    
-=======
     // Un pedido puede venir de un paquete
->>>>>>> origin/pruebas
     public function paquete(): BelongsTo
     {
         return $this->belongsTo(Paquete::class);
     }
 
-<<<<<<< HEAD
-    
-    public function pagos(): HasMany
-    {
-        return $this->hasMany(Pago::class);
-    }
-
-    
-=======
     // Un pedido tiene muchos productos
->>>>>>> origin/pruebas
     public function productos(): BelongsToMany
     {
         return $this->belongsToMany(Producto::class, 'pedido_producto')
             ->withPivot('cantidad', 'precio_unitario', 'subtotal');
     }
 
-<<<<<<< HEAD
-    
-    protected function montoPagado(): Attribute
-    {
-        return Attribute::make(get: fn () => $this->pagos()->sum('monto'));
-    }
-
-    protected function saldo(): Attribute
-    {
-        return Attribute::make(get: fn () => $this->total - $this->monto_pagado);
-    }
-}
-
-=======
     // Un pedido tiene muchos pagos
     public function pagos(): HasMany
     {
@@ -245,4 +186,3 @@ class Pedido extends Model
         });
     }
 }
->>>>>>> origin/pruebas

@@ -10,12 +10,12 @@ use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\PedidoController;
 
-    Route::get('/', [LandingController::class, 'index'])->name('landing.index');
-    Route::post('/cotizacion', [LandingController::class, 'enviarCotizacion'])
+Route::get('/', [LandingController::class, 'index'])->name('landing.index');
+Route::post('/cotizacion', [LandingController::class, 'enviarCotizacion'])
     ->middleware('throttle:5,1')
     ->name('landing.cotizacion');
 
-    Route::middleware('auth')->group(function () {
+Route::middleware('auth')->group(function () {
     Route::resource('equipos', EquipoController::class);
 
     Route::get('/pedidos', [PedidoController::class, 'index'])->name('pedidos.index');
