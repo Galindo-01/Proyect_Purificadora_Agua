@@ -45,7 +45,7 @@
 
                         @auth
                             <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
-                                <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm px-3">
+                                <a href="{{route('equipos.index') }}" class="btn btn-primary btn-sm px-3">
                                     Ir al Panel ({{ Auth::user()->name }})
                                 </a>
                                 <form method="POST" action="{{ route('logout') }}" class="d-inline">
