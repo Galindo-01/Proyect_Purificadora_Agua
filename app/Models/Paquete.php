@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Paquete extends Model
 {
+<<<<<<< HEAD
+=======
+    /** @use HasFactory<\Database\Factories\PaqueteFactory> */
+>>>>>>> origin/pruebas
     use HasFactory;
 
     protected $fillable = [
@@ -23,6 +27,7 @@ class Paquete extends Model
         'estado' => 'boolean',
     ];
 
+<<<<<<< HEAD
     
     public function productos(): BelongsToMany
     {
@@ -31,8 +36,19 @@ class Paquete extends Model
     }
 
     
+=======
+    public function productos(): BelongsToMany
+    {
+        return $this->belongsToMany(Producto::class, 'paquete_producto')->withPivot('cantidad');
+    }
+
+>>>>>>> origin/pruebas
     public function pedidos(): HasMany
     {
         return $this->hasMany(Pedido::class);
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/pruebas

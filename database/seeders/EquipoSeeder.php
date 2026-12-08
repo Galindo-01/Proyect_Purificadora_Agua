@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+<<<<<<< HEAD
 use App\Models\Equipo;
 use Illuminate\Database\Seeder;
 
@@ -35,5 +36,19 @@ class EquipoSeeder extends Seeder
                 'estado' => $estado,
             ]);
         }
+=======
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use App\Models\Equipo;
+
+class EquipoSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        Equipo::factory()->count(10)->create();
+>>>>>>> origin/pruebas
     }
 }

@@ -16,13 +16,25 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+<<<<<<< HEAD
             UserSeeder::class,
+=======
+>>>>>>> origin/pruebas
             ClienteSeeder::class,
             ProductoSeeder::class,
             EquipoSeeder::class,
             PaqueteSeeder::class,
             PedidoSeeder::class,
+<<<<<<< HEAD
             PagoSeeder::class,
+=======
+
+        ]);
+
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+>>>>>>> origin/pruebas
         ]);
     }
 }
