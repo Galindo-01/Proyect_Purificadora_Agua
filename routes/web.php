@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\PedidoController;
+use App\Http\Controllers\PagosController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing.index');
 Route::post('/cotizacion', [LandingController::class, 'enviarCotizacion'])
@@ -46,6 +47,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/productos', [ProductoController::class, 'store'])->name('productos.store');
     Route::put('/productos/{producto}', [ProductoController::class, 'update'])->name('productos.update');
     Route::delete('/productos/{producto}', [ProductoController::class, 'destroy'])->name('productos.destroy');
+
+    Route::get('/pagos', [PagosController::class, 'index'])->name('pagos.index');
+    Route::get('/pagos/estado', [PagosController::class, 'estado'])->name('pagos.estado');
+    Route::get('/pagos/create', [PagosController::class, 'create'])->name('pagos.create');
+    Route::post('/pagos', [PagosController::class, 'store'])->name('pagos.store');
+    Route::get('/pagos/{pago}/edit', [PagosController::class, 'edit'])->name('pagos.edit');
+    Route::put('/pagos/{pago}', [PagosController::class, 'update'])->name('pagos.update');
+    Route::delete('/pagos/{pago}', [PagosController::class, 'destroy'])->name('pagos.destroy');
 });
 
 
