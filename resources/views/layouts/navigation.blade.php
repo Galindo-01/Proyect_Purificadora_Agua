@@ -34,7 +34,7 @@
                     </a>
                 </li>
 
-                                <li class="nav-item">
+                <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('clientes.*') ? 'active fw-semibold' : '' }}"
                         href="{{ route('clientes.index') }}">
                         Clientes
@@ -51,6 +51,15 @@
                         <a class="nav-link {{ request()->routeIs('pedidos.*') ? 'active fw-semibold' : '' }}"
                             href="{{ route('pedidos.index') }}">
                             Pedidos
+                        </a>
+                    </li>
+                @endif
+
+                @if (Route::has('pagos.index'))
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('pagos.*') ? 'active fw-semibold' : '' }}"
+                            href="{{ route('pagos.index') }}">
+                            Pagos
                         </a>
                     </li>
                 @endif
