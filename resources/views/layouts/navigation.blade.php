@@ -34,6 +34,27 @@
                     </a>
                 </li>
 
+                                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('clientes.*') ? 'active fw-semibold' : '' }}"
+                        href="{{ route('clientes.index') }}">
+                        Clientes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('productos.*') ? 'active fw-semibold' : '' }}"
+                        href="{{ route('productos.index') }}">
+                        Productos
+                    </a>
+                </li>
+                @if (Route::has('pedidos.index'))
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('pedidos.*') ? 'active fw-semibold' : '' }}"
+                            href="{{ route('pedidos.index') }}">
+                            Pedidos
+                        </a>
+                    </li>
+                @endif
+
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('landing.index') }}">
                         Sitio público
