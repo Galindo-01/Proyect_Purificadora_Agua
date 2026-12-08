@@ -35,7 +35,7 @@
         </div>
     @endif
 
-    {{-- Filtros --}}
+
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">
             <form method="GET" action="{{ route('clientes.index') }}" class="row g-3 align-items-end">
@@ -81,7 +81,7 @@
         </div>
     </div>
 
-    {{-- Tabla --}}
+
     <div class="card border-0 shadow-sm">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -114,6 +114,11 @@
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm" role="group">
+                                    @if (Route::has('pedidos.index'))
+                                        <a href="{{ route('pedidos.index', ['cliente_id' => $cliente->id]) }}" class="btn btn-outline-secondary">
+                                        Pedidos
+                                        </a>
+                                    @endif
                                     <button type="button" class="btn btn-outline-primary"
                                             data-bs-toggle="modal" data-bs-target="#update{{ $cliente->id }}">
                                         Editar
@@ -146,7 +151,7 @@
         @endif
     </div>
 
-    {{-- Modal: crear --}}
+
     <form action="{{ route('clientes.store') }}" method="POST">
         @csrf
         <div class="modal fade" id="crearCliente" tabindex="-1" aria-hidden="true">
@@ -168,7 +173,7 @@
         </div>
     </form>
 
-    {{-- Modales: editar (uno por cliente) --}}
+
     @foreach ($clientes as $cliente)
         <form action="{{ route('clientes.update', $cliente->id) }}" method="POST">
             @csrf
